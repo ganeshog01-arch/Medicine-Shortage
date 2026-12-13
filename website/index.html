@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6faf8">
+  <title>MediNear — Find medicine nearby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#find" aria-label="MediNear home"><span class="brand-mark">✚</span><span>Medi<span>Near</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="find">Find medicine</button>
+      <button class="nav-link" data-view="stock">Stock updates</button>
+      <button class="nav-link" data-view="pharmacies">Pharmacies</button>
+    </nav>
+    <div class="top-actions"><span class="location-pill"><span class="pin">●</span> Bengaluru <span class="chevron">⌄</span></span><button class="avatar" aria-label="Profile">G</button></div>
+    <button class="mobile-menu" aria-label="Open menu">☰</button>
+  </header>
+
+  <main>
+    <section class="view active" id="view-find">
+      <div class="hero-wrap">
+        <div class="hero-copy"><div class="eyebrow"><span></span> LOCAL MEDICINE AVAILABILITY</div><h1>Find what you need.<br><em>Close to home.</em></h1><p>Check nearby pharmacy stock before you head out. Simple, quick, and community powered.</p>
+          <div class="trust-line"><span class="trust-icon">✓</span> Stock updated by local pharmacies <span class="trust-dot">·</span> Always call to confirm</div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="cross-card"><span>✚</span></div><div class="pill-card"><i></i><i></i></div><div class="spark spark-a">✦</div><div class="spark spark-b">✳</div></div>
+      </div>
+      <section class="search-card" aria-label="Search for medicine">
+        <div class="search-main"><label for="medicine-search">What medicine are you looking for?</label><div class="input-wrap"><span class="search-icon">⌕</span><input id="medicine-search" type="search" placeholder="Try “Paracetamol 500 mg”" autocomplete="off"><button id="clear-search" class="clear-search" aria-label="Clear search">×</button></div></div>
+        <div class="search-location"><label for="area-search">Your area</label><div class="input-wrap"><span class="search-icon location-icon">⌖</span><input id="area-search" value="Bengaluru" placeholder="City or neighbourhood"></div></div>
+        <button id="search-button" class="primary-button">Search nearby <span>→</span></button>
+        <div class="radius-line"><span>Search radius</span><div class="radius-options" role="group" aria-label="Search radius"><button data-radius="5">5 km</button><button data-radius="10">10 km</button><button class="selected" data-radius="25">25 km</button><button data-radius="50">50 km</button><button data-radius="all">Any distance</button></div><span class="radius-hint">⌖ Using central Bengaluru</span></div>
+      </section>
+      <section class="results-section">
+        <div class="section-heading"><div><div class="eyebrow small-eyebrow">LIVE LOCAL LISTINGS</div><h2>Pharmacies near you <span id="result-count" class="count-badge">6</span></h2><p id="result-summary">Showing recently updated medicine availability in Bengaluru</p></div><label class="sort-control">Sort by <select id="sort-select"><option value="distance">Nearest first</option><option value="availability">In stock first</option><option value="updated">Recently updated</option></select></label></div>
+        <div id="results" class="pharmacy-grid"></div>
+        <div id="empty-state" class="empty-state" hidden><div class="empty-icon">⌕</div><h3>No matching pharmacies found</h3><p>Try another medicine, expand your search radius, or check back later.</p><button class="text-button" id="reset-search">Clear search →</button></div>
+        <div class="disclaimer"><span>ⓘ</span><p>Availability is reported by each pharmacy and may change. Please call ahead to confirm stock before visiting. This service does not provide medical advice.</p></div>
+      </section>
+    </section>
+
+    <section class="view" id="view-stock">
+      <div class="page-intro"><div class="eyebrow">PHARMACY PORTAL</div><h1>Keep your stock <em>up to date.</em></h1><p>Share current availability so people in your neighbourhood can find what they need.</p></div>
+      <div class="portal-layout"><section class="panel stock-form-panel"><div class="panel-heading"><div class="panel-icon">＋</div><div><h2>Update medicine stock</h2><p>Changes are saved in this browser.</p></div></div>
+        <form id="stock-form" class="form-grid"><label class="field full">Pharmacy<select id="stock-pharmacy" required></select></label><label class="field">Medicine name<input id="stock-medicine" required placeholder="e.g. Paracetamol 500 mg"></label><label class="field">Quantity available<input id="stock-quantity" required type="number" min="0" step="1" placeholder="0"></label><p class="field-note full">Enter 0 when the medicine is out of stock. Updating a medicine replaces its previous quantity.</p><button class="primary-button full" type="submit">Save stock update <span>→</span></button></form>
+      </section><section class="panel stock-list-panel"><div class="list-heading"><div><h2>Recent stock updates</h2><p>Latest reports from registered pharmacies</p></div><span class="live-tag"><i></i> LIVE</span></div><div id="stock-list" class="stock-list"></div></section></div>
+    </section>
+
+    <section class="view" id="view-pharmacies">
+      <div class="page-intro"><div class="eyebrow">OUR LOCAL NETWORK</div><h1>Registered <em>pharmacies.</em></h1><p>Explore the pharmacies sharing their medicine availability with your community.</p></div>
+      <div class="directory-toolbar"><div><strong id="pharmacy-count">4 pharmacies</strong><span> in the MediNear network</span></div><button id="add-pharmacy-toggle" class="primary-button">＋ Register pharmacy</button></div>
+      <form id="pharmacy-form" class="panel pharmacy-form" hidden><div class="panel-heading"><div class="panel-icon">＋</div><div><h2>Register your pharmacy</h2><p>Add your public contact and location details.</p></div></div><div class="form-grid"><label class="field">Pharmacy name<input id="new-name" required placeholder="Name"></label><label class="field">Phone number<input id="new-phone" required placeholder="Phone"></label><label class="field full">Address / area<input id="new-address" required placeholder="Street, area, city"></label><label class="field">Latitude<input id="new-lat" required type="number" step="any" placeholder="12.9716"></label><label class="field">Longitude<input id="new-lon" required type="number" step="any" placeholder="77.5946"></label><button class="primary-button full" type="submit">Add pharmacy <span>→</span></button></div></form>
+      <div id="pharmacy-directory" class="directory-grid"></div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#find"><span class="brand-mark">✚</span><span>Medi<span>Near</span></span></a><span>Helping your neighbourhood find essential medicines.</span><span class="footer-note">Community powered · Bengaluru</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
